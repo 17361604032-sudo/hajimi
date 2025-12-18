@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>全网哈基米成分检测仪 2.0 🐱</title>
+<style>
+    /* 核心样式：让页面更有二次元/梗图的冲击感 */
+    body { 
+        font-family: 'Comic Sans MS', 'Microsoft YaHei', sans-serif; 
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); 
+        text-align: center; 
+        margin: 0; 
+        padding: 20px; 
+        min-height: 100vh; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card { 
+        background: rgba(255, 255, 255, 0.95); 
+        border-radius: 25px; 
+        padding: 30px; 
+        box-shadow: 0 15px 35px rgba(255,105,180,0.3); 
+        max-width: 400px; 
+        width: 100%;
+        border: 4px solid #fff; 
+        position: relative; 
+        transition: transform 0.2s;
+    }
+    
+    h1 { color: #FF1493; margin-bottom: 5px; text-shadow: 2px 2px 0px #FFF0F5; }
+    p.sub { color: #888; font-size: 14px; margin-bottom: 25px; }
+
+    /* 输入框优化 */
+    input { 
+        width: 80%; 
+        padding: 15px; 
+        font-size: 18px; 
+        border: 3px solid #ffb7b2; 
+        border-radius: 50px; 
+        text-align: center; 
+        outline: none; 
+        transition: 0.3s; 
+        background: #fff;
+    }
+    input:focus { border-color: #ff69b4; box-shadow: 0 0 10px rgba(255,105,180,0.5); }
+
+    /* 按钮优化 */
+    .btn { 
+        background: linear-gradient(to bottom, #FFD700, #FFC107); 
+        color: #d81b60; 
+        border: none; 
+        padding: 15px 40px; 
+        font-size: 20px; 
+        font-weight: 900; 
+        border-radius: 50px; 
+        cursor: pointer; 
+        margin-top: 20px; 
+        box-shadow: 0 6px 0 #FFA000; 
+        transition: 0.1s; 
+        width: 100%; 
+        letter-spacing: 2px;
+    }
+    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #FFA000; }
+
+    /* 结果页 */
+    #result-area { display: none; animation: popUp 0.5s ease; }
+    
+    .score-box { font-size: 60px; font-weight: bold; color: #32CD32; margin: 10px 0; text-shadow: 3px 3px 0 #eee; }
+    .emoji-box { font-size: 80px; margin: 10px 0; animation: bounce 2s infinite; }
+    .title-box { font-size: 24px; font-weight: bold; color: #333; background: #FFE4E1; display: inline-block; padding: 5px 20px; border-radius: 15px; transform: rotate(-2deg); }
+    .desc-box { 
+        background: #FFFACD; 
+        padding: 15px; 
+        border-radius: 15px; 
+        color: #555; 
+        margin-top: 15px; 
+        border: 2px dashed #F0E68C;
+        line-height: 1.6;
+    }
+
+    /* 引流卡片 - 赚钱的核心 */
+    .money-maker {
+        margin-top: 20px;
+        padding: 15px;
+        background: #E0F7FA;
+        border-radius: 15px;
+        border: 2px solid #4DD0E1;
+        cursor: pointer;
+    }
+    .money-maker strong { color: #0097A7; display: block; margin-bottom: 5px; }
+    .money-maker span { font-size: 12px; color: #666; }
+
+    /* 动画定义 */
+    @keyframes popUp { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes shake { 0% { transform: translate(1px, 1px) rotate(0deg); } 10% { transform: translate(-1px, -2px) rotate(-1deg); } 20% { transform: translate(-3px, 0px) rotate(1deg); } 30% { transform: translate(3px, 2px) rotate(0deg); } 40% { transform: translate(1px, -1px) rotate(1deg); } 50% { transform: translate(-1px, 2px) rotate(-1deg); } 60% { transform: translate(-3px, 1px) rotate(0deg); } 70% { transform: translate(3px, 1px) rotate(-1deg); } 80% { transform: translate(-1px, -1px) rotate(1deg); } 90% { transform: translate(1px, 2px) rotate(0deg); } 100% { transform: translate(1px, -2px) rotate(-1deg); } }
+    
+    .shake-mode { animation: shake 0.5s infinite; }
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+    <source src="https://sf3-cdn-tos.douyinstatic.com/obj/ies-music/7315537758373317415.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="main-card">
+    <div id="input-area">
+        <h1>🐱 哈基米成分检测 v2.0</h1>
+        <p class="sub">升级版算法 · 结果更扎心</p>
+        <input type="text" id="username" placeholder="请输入受害者的名字">
+        <button class="btn" onclick="startTest()">立即启动</button>
+    </div>
+
+    <div id="loading" style="display:none;">
+        <div style="font-size: 50px; animation: spin 1s infinite linear;">🧠</div>
+        <h3 style="color:#ff69b4;">正在连接猫咪星球...</h3>
+    </div>
+
+    <div id="result-area">
+        <div class="emoji-box" id="emoji">❓</div>
+        <div class="score-box" id="score">0%</div>
+        <div class="title-box" id="rank">未知生物</div>
+        <div class="desc-box" id="desc">评价加载中...</div>
+
+        <div class="money-maker" onclick="clickAd()">
+            <strong>🎁 恭喜获得哈基米专属礼包</strong>
+            <span>👉 点我领取全套动态表情包 + 避雷指南</span>
+        </div>
+
+        <button class="btn" onclick="location.reload()" style="background:#eee; color:#666; box-shadow:none; margin-top:15px;">换个人测</button>
+    </div>
+</div>
+
+<script>
+    function startTest() {
+        var name = document.getElementById('username').value;
+        if (!name) { alert('名字都不写，是不是在摸鱼？🐟'); return; }
+
+        // 1. 播放音乐 (必须用户点击后才能播放)
+        var audio = document.getElementById('bgm');
+        audio.volume = 0.5;
+        audio.play().catch(function(error) {
+            console.log("浏览器阻止了自动播放，正常现象");
+        });
+
+        // 2. 显示加载动画
+        document.getElementById('input-area').style.display = 'none';
+        document.getElementById('loading').style.display = 'block';
+
+        // 3. 假装计算 1.5秒
+        setTimeout(function() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('result-area').style.display = 'block';
+            calculate(name);
+        }, 1500);
+    }
+
+    function calculate(name) {
+        var hash = 0;
+        for (var i = 0; i < name.length; i++) {
+            hash = name.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        var score = Math.abs(hash % 101);
+        
+        // 渲染结果
+        document.getElementById('score').innerText = score + "%";
+        
+        var result = {};
+        if (score < 20) {
+            result = { t: "👔 纯种牛马", e: "🐴", d: "不要怀疑，你就是那个每天喊着'早八'的打工神兽。哈基米含量为0，班味儿浓度100%。" };
+        } else if (score < 50) {
+            result = { t: "🍌 委屈香蕉猫", e: "😿", d: "虽然你想当个高冷的猫，但生活总让你忍不住掉小珍珠。今天不想努力了，只想吃鸡腿。" };
+        } else if (score < 80) {
+            result = { t: "💃 快乐蹦迪猫", e: "💃", d: "精神状态遥遥领先！你的脑子里全天都在循环 Happy Happy Happy~ 身边的人都觉得你有大病，但你很快乐。" };
+        } else {
+            result = { t: "👑 哈基米之王", e: "🐐", d: "警报！你的含猫量已爆表！你已经进化成了不需要理解人类的高维生物。Chipi Chipi Chapa Chapa!" };
+            // 触发震动特效
+            document.getElementById('main-card').classList.add('shake-mode');
+        }
+
+        document.getElementById('rank').innerText = result.t;
+        document.getElementById('emoji').innerText = result.e;
+        document.getElementById('desc').innerText = result.d;
+    }
+
+    function clickAd() {
+        // 👇 老板，把这里换成你的公众号文章链接，或者你的微信二维码链接 👇
+        var myLink = "https://mp.weixin.qq.com/s/your-link-here"; 
+        
+        if(confirm("正在前往领取哈基米大礼包，确认跳转？")) {
+            window.location.href = myLink;
+        }
+    }
+</script>
+
+</body>
+</html>
