@@ -103,10 +103,6 @@
 </head>
 <body>
 
-<audio id="bgm" loop>
-    <source src="https://sf3-cdn-tos.douyinstatic.com/obj/ies-music/7315537758373317415.mp3" type="audio/mpeg">
-</audio>
-
 <div class="card" id="main-card">
     <div id="input-area">
         <h1>🐱 哈基米成分检测 v2.0</h1>
@@ -126,9 +122,9 @@
         <div class="title-box" id="rank">未知生物</div>
         <div class="desc-box" id="desc">评价加载中...</div>
 
-        <div class="money-maker" onclick="clickAd()">
-            <strong>🎁 恭喜获得哈基米专属礼包</strong>
-            <span>👉 点我领取全套动态表情包 + 避雷指南</span>
+        <div class="money-maker">
+            <strong>🎁 哈基米成分报告</strong>
+            <span>本结果由姓名生成，仅供娱乐，不收集或上传输入内容。</span>
         </div>
 
         <button class="btn" onclick="location.reload()" style="background:#eee; color:#666; box-shadow:none; margin-top:15px;">换个人测</button>
@@ -140,18 +136,11 @@
         var name = document.getElementById('username').value;
         if (!name) { alert('名字都不写，是不是在摸鱼？🐟'); return; }
 
-        // 1. 播放音乐 (必须用户点击后才能播放)
-        var audio = document.getElementById('bgm');
-        audio.volume = 0.5;
-        audio.play().catch(function(error) {
-            console.log("浏览器阻止了自动播放，正常现象");
-        });
-
-        // 2. 显示加载动画
+        // 显示加载动画
         document.getElementById('input-area').style.display = 'none';
         document.getElementById('loading').style.display = 'block';
 
-        // 3. 假装计算 1.5秒
+        // 保留短暂的演示过程，让结果页有过渡感。
         setTimeout(function() {
             document.getElementById('loading').style.display = 'none';
             document.getElementById('result-area').style.display = 'block';
@@ -187,14 +176,6 @@
         document.getElementById('desc').innerText = result.d;
     }
 
-    function clickAd() {
-        // 👇 老板，把这里换成你的公众号文章链接，或者你的微信二维码链接 👇
-        var myLink = "https://mp.weixin.qq.com/s/your-link-here"; 
-        
-        if(confirm("正在前往领取哈基米大礼包，确认跳转？")) {
-            window.location.href = myLink;
-        }
-    }
 </script>
 
 </body>
